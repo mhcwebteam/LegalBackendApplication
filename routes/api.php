@@ -1,55 +1,81 @@
+
 <?php
 
-use App\Http\Controllers\Controller;
-use App\Http\Controllers\StationaryController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ManPowerController;
-// use App\Http\Controllers\StationaryUploadController;
-// use App\Http\Controllers\StoreController;
-use App\Http\Controllers\UserController;
-use App\Models\StationaryUpload;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProcessController;
+use App\Http\Controllers\AirportController;
+use App\Http\Controllers\WaterController;
+use App\Http\Controllers\ReraController;
+use App\Http\Controllers\AmendmentController;
+use App\Http\Controllers\MasterController;
+// MasterController
 
-Route::get('emp-stationary-data', function () {
-    return response()->json(["StationaryData"=>"Fetching the StationaryData"]);
+Route::get('/test', function () {
+    return response()->json(['message' => 'API is working']);
 });
 
-Route::post('register',    [AuthController::class, 'register']);
-Route::post('login'   ,    [AuthController::class, 'login'   ]);
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('processname', [ProcessController::class, 'getProcessName']);
+
+Route::get('/pcb-store/{loc}', [ProcessController::class, 'getPcbStoreByLoc']);
+Route::post('/pollution-update', [ProcessController::class, 'pollutionUpdate']);
+Route::post('/pcb-store-update', [ProcessController::class, 'pcbStoreUpdt']);
+
+Route::get('/pcb-processes', [ProcessController::class, 'getProcesses']);
+// Route::get('/pcb-details', [ProcessController::class, 'getDetails']);
 
 
-   
-Route::get('hello',function(){
-  return response()->json(["message"=>"message thuis"]);
-});
+Route::post('/pollution-submit', [ProcessController::class, 'store']);
+Route::get('/plants', [ProcessController::class, 'getPlants']);
+Route::get('/amnd_plants', [AmendmentController::class, 'getamnd_Plants']);
+Route::get('/categories/{plant}', [AmendmentController::class, 'getCategoriesForPlant']);
 
-    Route::middleware('auth:api')->group(function ()
-  {
-    //ManPower Details---
-    Route::post('manpower-upload',[ManPowerController::class,'manPowerUpload']);
-    Route::get('manpower-upload-get',[ManPowerController::class,'getManPowerUploadData']);
+Route::post('/amendments',[AmendmentController::class, 'store']);
+Route::post('/airport-amendment-submit', [AmendmentController::class, 'updtAirportAmendment']);
+Route::post('/ec-amendment-submit', [AmendmentController::class, 'submitAmendmentEC']);
+Route::post('/ec-amendment-updt', [AmendmentController::class, 'updtAmendmentEC']);
+Route::post('/ec-amendment-update', [AmendmentController::class, 'amend_updt_ec']);
+Route::post('/cfe-amendment-submit', [AmendmentController::class, 'submitAmendmentCFE']);
+Route::post('/cfe-amendment-updt', [AmendmentController::class, 'updtAmendmentCFE']);
+Route::post('/cfe-amendment-update', [AmendmentController::class, 'amend_updt_cfe']);
+Route::get('/amendment-data/{loc}/{process}', [AmendmentController::class, 'getAmendmentData']);
+Route::get('/amendments/{loc}/{process}',[AmendmentController::class, 'check']);
+Route::post('/delete-amendment-file',[AmendmentController::class, 'deleteAmendmentFile']);
+Route::post('/delete-edit-file',[ProcessController::class, 'deleteEditFile']);
 
-    Route::get('profile', [AuthController::class, 'profile']);
-    Route::post('logout', [AuthController::class, 'logout']);
-    Route::get('getData',[StationaryController::class,'getStationaryData']);
-    Route::post('emp-stationary-store',[StationaryController::class,'empStationaryStore']);
+Route::post('/check-plant-exists', [ProcessController::class, 'checkPlant']);
 
-    Route::post('post-data',[StationaryController::class,'storeData']);
-    //Route::put('hod_approve',[StationaryController::class,"hodApprove"]);
-    //Route::put('hod_reject',[StationaryController::class,"hodReject"]);
-    Route::get('employee-data',[EmployeeController::class,"EmployeeList"]);
-    Route::post('man-power-store',[ManPowerController::class,"manPowerStore"]);
-    Route::get('get-users',[UserController::class,"getUsers"]);
-    Route::get('gt-stat-userId/{case_id}',[StationaryController::class,"getStatUserDataById"]);
-    Route::post('subStat-updt',[StationaryController::class,"subStatApproval"]);
-    Route::post('stat-hod-aprvl',[StationaryController::class,"StatHodApproval"]);
-    Route::post('stat-hod-rejct',[StationaryController::class,"StatHodReject"]);
-    Route::post('stat-store-approval',[StationaryController::class,"statStoreApproval"]);
-    Route::post('stat-upload',[StationaryController::class,'statUploadData']);
-    Route::post('store-upload',[StationaryController::class,'StationaryUpload']);
-    Route::get('participants',[StationaryController::class,'StatParticipantData']);
-    Route::get('stationary/{caseId}', [StationaryController::class, 'getStationaryDataByCase']);
-    });
+//-------------airport----------------
+Route::get('/airport-process', [AirportController::class, 'getProcesses']);
+Route::post('/airport-submit', [AirportController::class, 'store']); 
+Route::post('/airport-modify', [AirportController::class, 'airportModify']);
+Route::post('/airport-update', [AirportController::class, 'airportStoreUpdt']);
+Route::get('/airport-plants', [AirportController::class, 'getPlants']);
+Route::get('/airport-data', [AirportController::class, 'getStepData']);
+Route::get('/airport-step-details/{plant}/{process}', [AirportController::class, 'getStepDetails']);
+Route::get('/airport-amendment-status', [AirportAmendmentController::class, 'checkStatus']);
 
+//-------------water----------------
+Route::get('/water-process', [WaterController::class, 'getProcesses']);
+Route::get('/water-plants', [WaterController::class, 'getPlants']);
+Route::post('/water-submit', [WaterController::class, 'store']);
+Route::post('/water-modify', [WaterController::class, 'waterModify']);
+Route::post('/water-update', [WaterController::class, 'waterStoreUpdt']);
+Route::get('/water-data', [WaterController::class, 'getStepData']);
+Route::delete('/water/document', [WaterController::class, 'deleteDocument']);
+Route::get('/water-step-details/{plant}/{process}', [WaterController::class, 'getStepDetails']);
 
+//--------------rera---------------------------
+Route::post('rera-data',[ReraController::class,'reraStore']);
+
+//-----------------master-------------------------------
+// POST - Insert new master data
+Route::post('/master-submit', [MasterController::class, 'Master']);
+
+// GET - Fetch records by LOC
+Route::get('/master/{loc}', [MasterController::class, 'getByLoc']);
+
+Route::get('/master', [MasterController::class, 'GetMasterDataAll']); 
+?>
