@@ -78,4 +78,56 @@ class MasterController extends Controller
     {
         return response()->json(Master::all(), 200);
     }
+      public function getRandomNewPlant(Request $request)
+{
+  try 
+{
+    $comCode = $request->input('company_code');   // Example: 2000
+
+    // ✅ Step 1: Get highest plant for this company
+    $lastPlant = Master::where('COMPANY_CODE', $comCode)
+                        ->orderBy('LOC', 'DESC')
+                        ->first();
+
+    // ✅ Step 2: Determine next number
+    if ($lastPlant) 
+    {
+        // Last LOC example: 200005 → extract trailing number (5)
+        $currentNumber = intval(substr($lastPlant->LOC, strlen($comCode)));
+
+        $newNumber = $currentNumber + 1;   // 6
+    } 
+    else 
+    {
+        $newNumber = 1;   // First plant
+    }
+
+    // ✅ Step 3: Format number (always 2 digits, or increase automatically)
+    $formattedNumber = str_pad($newNumber, 2, '0', STR_PAD_LEFT);
+
+    // ✅ Step 4: Final plant code (Example: 200001)
+    $finalPlantCode = $comCode . $formattedNumber;
+
+    // ✅ Step 5: Create record
+    $newPlant = Master::create([
+        'COMPANY_CODE' => $comCode,
+        'LOC'          => $finalPlantCode,
+    ]);
+
+    return response()->json([
+        "status"  => 200,
+        "message" => "New Plant Generated Successfully",
+        "data"    => $newPlant
+    ]);
+
+} 
+catch (\Exception $e) 
+{
+    return response()->json([
+        "status" => 500,
+        "message" => "Internal Server Error",
+        "error" => $e->getMessage()
+    ]);
+}
+}
 }

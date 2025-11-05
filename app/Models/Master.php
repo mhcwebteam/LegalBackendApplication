@@ -18,6 +18,7 @@ class Master extends Model
         'PROJECT_BUILD_AREA',
         'TOTAL_PROJECT_AREA',
         'NUMBER_OF_FLATS',
-        'ADDRESS'
+        'ADDRESS',
+        'COMPANY_CODE'
     ];
 }

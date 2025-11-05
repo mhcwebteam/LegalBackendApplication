@@ -26,6 +26,7 @@ Route::post('/pcb-store-update', [ProcessController::class, 'pcbStoreUpdt']);
 Route::get('/pcb-processes', [ProcessController::class, 'getProcesses']);
 // Route::get('/pcb-details', [ProcessController::class, 'getDetails']);
 
+Route::get('/pcb-emails', [ProcessController::class, 'getEmails']);
 
 Route::post('/pollution-submit', [ProcessController::class, 'store']);
 Route::get('/plants', [ProcessController::class, 'getPlants']);
@@ -66,6 +67,26 @@ Route::post('/water-update', [WaterController::class, 'waterStoreUpdt']);
 Route::get('/water-data', [WaterController::class, 'getStepData']);
 Route::delete('/water/document', [WaterController::class, 'deleteDocument']);
 Route::get('/water-step-details/{plant}/{process}', [WaterController::class, 'getStepDetails']);
+
+
+//-----------------GHMC----------------------
+Route::post('GHMC-modify',[WaterController::class, 'GhmcModify']);
+Route::get('/get-loc', [WaterController::class, 'getAllGHMC']);
+Route::get('/get-all', [WaterController::class, 'getTotalGHMC']);
+Route::post('ghmc-data-store',[WaterController::class, 'ghmcDataStore']);
+Route::get('/GHMC-data', [WaterController::class, 'getPlantGhmc']);
+Route::get('/GHMC-process', [WaterController::class, 'getGhmcProcess']);
+Route::post('/GHMC-update', [WaterController::class, 'GhmcUpdate']);
+Route::post('unique-plant-gen',[MasterController::class, 'getRandomNewPlant']);
+// GhmcUpdate
+Route::get('/GHMC-step-details/{plant}/{process}', [WaterController::class, 'getGhmcDetails']);
+
+
+
+//-----------------------HMDA----------------------------------
+
+Route::get('/HMDA-process', [WaterController::class, 'getHmdaProcess']);
+
 
 //--------------rera---------------------------
 Route::post('rera-data',[ReraController::class,'reraStore']);
